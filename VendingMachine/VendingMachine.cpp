@@ -5,7 +5,7 @@ int main()
 {
     int choice;
     do {
-        cout << "Menu:\n1. Chips\n2. Candy\n3. Soda\n4. Exit\nEnter your choice: ";
+        cout << "Menu:\n1. Chips\n2. Candy\n3. Soda\n4. Sports Drink\n5. Beef Jerky\n6. Cookies\n7. Sandwich\n8. Exit\nEnter your choice: ";
         cin >> choice;
         switch (choice) {
         case 1:
@@ -16,8 +16,27 @@ int main()
             break;
         case 3:
 			cout << "Enjoy your Soda!" << endl;
+            break;
+        case 4:
+            cout << "Enjoy your Sports drink!" << endl;
+            break;
+        case 5:
+            cout << "Enjoy your Beef Jerky!" << endl;
+            break;
+        case 6:
+            cout << "Enjoy your Cookies!" << endl;
+            break;
+        case 7:
+            cout << "Enjoy your Sandwich!" << endl;
+
+            break;
+        case 8:
+ 
+            break;
         }
-    } while (choice != 4);
+       
+               
+    } while (choice != 8);
     cout << "Thank you for Chosing VendByMo!" << endl;
     return 0;
 }
