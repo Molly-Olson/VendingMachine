@@ -5,20 +5,47 @@ int main()
 {
     int choice;
     do {
-        cout << "Menu:\n1. Chips\n2. Candy\n3. Soda\n4. Exit\nEnter your choice: ";
+        cout << "VendByMo Menu:\n  1. Chips\n  2. Candy\n  3. Soda\n  4. Gum\n  5. Water\n  6. Mint\n  7. Cookie\n  8. Exit\n\nEnter your choice: ";
         cin >> choice;
+
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "\nINVALID INPUT: Please enter a numeric value(1-8).\n" << endl;
+            continue;
+        }
+
         switch (choice) {
         case 1:
-            cout << "Enjoy your chips!" << endl;
+            cout << "\nEnjoy your Chips!\n" << endl;
             break;
         case 2:
-            cout << "Enjoy your Candy!" << endl;
+            cout << "\nEnjoy your Candy!\n" << endl;
             break;
         case 3:
-			cout << "Enjoy your Soda!" << endl;
+            cout << "\nEnjoy your Soda!\n" << endl;
+            break;
+        case 4:
+            cout << "\nEnjoy your Gum!\n" << endl;
+            break;
+        case 5:
+            cout << "\nEnjoy your Water!\n" << endl;
+            break;
+        case 6:
+            cout << "\nEnjoy your Mint!\n" << endl;
+            break;
+        case 7:
+            cout << "\nEnjoy your Cookie!\n" << endl;
+            break;
+        case 8:
+            cout << "\nGoodbye!\n" << endl;
+            break;
+        default:
+            cout << "\nINVALID CHOICE: Please choose a number (1-8).\n" << endl;
+			break;
         }
-    } while (choice != 4);
-    cout << "Thank you for Chosing VendByMo!" << endl;
+    } while (choice != 8);
+    cout << "\nThank you for Choosing VendByMo!" << endl;
     return 0;
 }
 
