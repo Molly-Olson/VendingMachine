@@ -1,0 +1,57 @@
+#include <iostream>
+#include <fstream>
+#include <ctime>
+
+using namespace std;
+string getTimestamp()
+{
+    time_t now = time(nullptr);
+    tm localTime;
+    localtime_s(&localTime, &now);
+
+    char buffer[20];
+    strftime(buffer, sizeof(buffer), "%Y-%m-%d %H:%M:%S", &localTime);
+
+    return string(buffer);
+}
+
+int main()
+{
+    ofstream logFile("selections.txt", ios::app);
+
+    if (!logFile.is_open())
+    {
+        cout << "ERROR: Could not open log file." << endl;
+        return 1;
+    }
+
+    int choice;
+    do
+    {
+        cout << "Menu:\n1. Chips\n2. Candy\n3. Soda\n4. Exit\nEnter your choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+        case 1:
+            cout << "Enjoy your Chips!" << endl;
+            logFile << getTimestamp() << "Chips selected" << endl;
+            break;
+
+        case 2:
+            cout << "Enjoy your Candy!" << endl;
+            logFile << getTimestamp() << "Candy selected" << endl;
+            break;
+
+        case 3:
+            cout << "Enjoy your Soda!" << endl;
+            logFile << getTimestamp() << "Soda selected" << endl;
+            break;
+        }
+
+    } while (choice != 4);
+
+    logFile.close();
+    cout << "Thank you for choosing VendByMo!" << endl;
+    return 0;
+}
